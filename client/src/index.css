@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base:     #09090c;
+  --bg-card:     #101114;
+  --bg-elevated: #17191f;
+  --bg-hover:    #1d2029;
+  --border:      #1e2130;
+  --border-soft: #252838;
+
+  --accent:      #4f80ff;
+  --accent-dim:  #162050;
+  --accent-text: #93b4ff;
+
+  --green:       #22c55e;
+  --green-dim:   #0d2e1a;
+  --red:         #f04f4f;
+  --red-dim:     #2d1111;
+  --amber:       #f5a623;
+  --amber-dim:   #2d1f08;
+  --purple:      #a78bfa;
+  --purple-dim:  #1e1540;
+  --teal:        #2dd4bf;
+  --teal-dim:    #0d2926;
+
+  --text-1:  #eceef4;
+  --text-2:  #8890aa;
+  --text-3:  #454d66;
+  --text-4:  #2c3347;
+
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', 'Fira Code', monospace;
+
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+  --radius-xl:  20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-base);
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+  line-height: 1.5;
+}
+
+#root { height: 100%; }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-soft); }
+
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes fadeIn  { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pulse   { 0%,100% { opacity:1; } 50% { opacity:.4; } }
+
+.animate-in  { animation: fadeIn 0.3s ease both; }
+.animate-spin { animation: spin 1s linear infinite; }
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-elevated) 25%, var(--bg-hover) 50%, var(--bg-elevated) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
