@@ -12,22 +12,22 @@ const { loadProducts, loadSocial, loadTraffic, loadAds, loadBehavior } = require
 
 const runPipeline = async () => {
   const start = Date.now()
-  console.log(`\n🚀 Pipeline started — ${new Date().toISOString()}`)
+  console.log(`\nPipeline started — ${new Date().toISOString()}`)
 
   try {
-    console.log('📦 Products...')
+    console.log('Products...')
     await loadProducts(transformProducts(await extractProducts()))
 
-    console.log('📱 Social...')
+    console.log('Social...')
     await loadSocial(transformSocial(await extractSocial()))
 
-    console.log('🌐 Traffic...')
+    console.log('Traffic...')
     await loadTraffic(transformTraffic(await extractTraffic()))
 
-    console.log('📣 Competitor Ads...')
+    console.log('Competitor Ads...')
     await loadAds(transformAds(await extractAds()))
 
-    console.log('👤 Customer Behavior...')
+    console.log('Customer Behavior...')
     await loadBehavior(transformBehavior(await extractBehavior()))
 
     const duration = Date.now() - start
@@ -35,7 +35,7 @@ const runPipeline = async () => {
       `INSERT INTO pipeline_logs (status, message, duration_ms) VALUES ($1,$2,$3)`,
       ['success', 'All sources completed', duration]
     )
-    console.log(`✅ Pipeline done in ${duration}ms\n`)
+    console.log(`Pipeline done in ${duration}ms\n`)
     return { success: true, duration }
 
   } catch (err) {

@@ -39,7 +39,7 @@ const start = async () => {
     await runPipeline()   // seed data on first boot
     startScheduler()
     app.listen(PORT, () => {
-      console.log(`\n🚀 Server running on http://localhost:${PORT}`)
+      console.log(`\n Server running on http://localhost:${PORT}`)
       console.log(`   API: http://localhost:${PORT}/api/health\n`)
     })
   } catch (err) {
